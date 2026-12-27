@@ -24,3 +24,25 @@ for (const [, path] of html.matchAll(/(?:src|href)="([^":#]+)"/g)) {
 }
 assert.equal((await request('/missing')).status, 404);
 console.log('Resume links, redirects and local assets passed.');
+
+const {default: mentoring, config} = await import('../netlify/functions/mentoring.mjs');
+assert.equal(config.path, '/api/mentoring');
+const endpoint = 'https://example.org' + config.path;
+const originalFetch = globalThis.fetch;
+try {
+  globalThis.fetch = async () => new Response('<aside>4.9/5 120 ratings 640 bookings 70 testimonials</aside><figure>Pinned<blockquote>Great session!</blockquote></figure>');
+  const stats = await (await mentoring(new Request(endpoint))).json();
+  assert.equal(stats.stars, '4.9');
+  assert.equal(stats.bookings, '640');
+  assert.equal(stats.pinned[0].text, 'Great session!');
+  assert.equal((await mentoring(new Request(endpoint, {method:'HEAD'}))).body, null);
+  assert.equal((await mentoring(new Request(endpoint, {method:'POST'}))).status, 405);
+  globalThis.fetch = async () => { throw new Error('Simulated outage'); };
+  assert.equal((await (await request(config.path)).json()).checked, null);
+} finally {
+  globalThis.fetch = originalFetch;
+}
+const {readFileSync} = await import('node:fs');
+const settings = readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8');
+assert.ok(settings.includes('to = "' + drive + '"'));
+console.log('Netlify function, offline fallback and resume target passed.');

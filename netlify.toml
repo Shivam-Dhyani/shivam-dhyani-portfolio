@@ -1,0 +1,22 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "npm test"
+  publish = "web"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/Shivam_Dhyani_Resume.pdf"
+  to = "https://drive.google.com/file/d/1IPfV8I4q0G_UTYn516HY5dE2KKcKasCu/view?usp=drivesdk"
+  status = 302
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"

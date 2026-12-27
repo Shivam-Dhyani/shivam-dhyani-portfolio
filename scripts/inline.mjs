@@ -7,4 +7,4 @@ for(let path of readdirSync('web',{recursive:true,withFileTypes:true})){
  if(!mime)throw Error(name);
  files[name]=[mime,readFileSync('web'+name).toString('base64')];
 }
-writeFileSync('worker/index.js',readFileSync('worker/handler.mjs','utf8')+'\nconst assets='+JSON.stringify(files)+';\n');
+writeFileSync('worker/index.js',readFileSync('worker/mentoring.mjs','utf8')+readFileSync('worker/handler.mjs','utf8')+'\nconst assets='+JSON.stringify(files)+';\n');
