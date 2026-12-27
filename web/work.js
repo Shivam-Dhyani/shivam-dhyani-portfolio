@@ -48,7 +48,7 @@ const companies = [
   ]},
  {name:'Matlab Infotech',period:'Jun 2023 – Nov 2023',city:'Vadodara',role:'React Developer',
   focus:'I built configuration and monitoring dashboards and worked with backend developers to resolve API issues in long-running simulations.',
-  projects:[{key:'sim',title:'Cobalt Capital',category:'Algorithmic trading',internal:true,tech:['React','Redux Saga','Formik','Yup','Pusher','WebSockets','TradingView'],
+  projects:[{key:'sim',title:'Kobalt Capital',category:'Algorithmic trading',internal:true,tech:['React','Redux Saga','Formik','Yup','Pusher','WebSockets','TradingView'],
    hook:'How would a trading strategy perform with virtual funds?',
    what:'Traders follow live cryptocurrency prices, set up a strategy and compare simulated results. I built the React screens that connect TradingView charts to the configuration form and the running simulation.',
    parts:[
