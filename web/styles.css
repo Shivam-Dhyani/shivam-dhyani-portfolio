@@ -5,7 +5,7 @@
 @font-face{font-family:Space;font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/SpaceGrotesk_700Bold.woff") format("woff")}
 @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/Inter_400Regular.woff") format("woff")}
 @font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/Inter_700Bold.woff") format("woff")}
-:root{--ink:#15161b;--muted:#50535c;--base:#fafaf7;--blue:#293fe5;--line:#d7d9dd;--head:clamp(72px,7.1vw,99px);--max:1210px;--ease:cubic-bezier(.22,.68,.16,1);--pv:#070b16;--cream:#f0ede5;--coral:#d3534c;--gold:#945c0d;--paper:#f9f3e9;--space:clamp(68px,6.5vw,108px);--blend:clamp(75px,9vw,165px)}
+:root{--ink:#15161b;--muted:#50535c;--base:#fafaf7;--blue:#293fe5;--line:#d7d9dd;--head:clamp(72px,7.1vw,99px);--max:1210px;--ease:cubic-bezier(.22,.68,.16,1);--pv:#070b16;--cream:#f0ede5;--coral:#d3534c;--gold:#945c0d;--sage:#edf0e3;--paper:#f9f3e9;--space:clamp(68px,6.5vw,108px);--blend:clamp(75px,9vw,165px)}
 *{box-sizing:border-box}
 html{scroll-padding-top:var(--head);-webkit-text-size-adjust:100%;background:var(--base)}
 body{margin:0;font-family:DM,Arial,sans-serif;font-size:1.125rem;line-height:1.5;letter-spacing:-.018em;color:var(--ink);background:var(--base);-webkit-font-smoothing:antialiased}
@@ -43,7 +43,6 @@ h4{font-size:1.25rem;line-height:1.28;letter-spacing:-.03em}
 #header[data-theme=project]{--navbg:7 11 22;--tone:#f7f8ff;--hi:#afa4ff}
 #header[data-theme=mentoring]{--navbg:240 237 229;--hi:#993831}
 #header[data-theme=book]{--navbg:249 243 233;--hi:var(--gold)}
-#header[data-theme=about]{--navbg:41 63 229;--tone:#fff;--hi:#e1e6ff}
 .topbar{height:var(--head);display:flex;align-items:center;justify-content:space-between;position:relative}
 .topbar:after{content:"";height:1px;position:absolute;bottom:0;inset-inline:0;background:currentColor;opacity:.14}
 .mark,.nav-actions,nav{display:flex;align-items:center}
@@ -265,8 +264,7 @@ h1 em{display:block;font-size:.985em;color:var(--blue);line-height:.9;letter-spa
 
 
 /* Writing */
-.book{--next:var(--blue);--accent:var(--gold);background:radial-gradient(ellipse 52% 57% at 22% 44%,#ecd7ae91,transparent),linear-gradient(165deg,var(--paper) 0%,#faf8f1 80%)}
-.book:after{background:linear-gradient(transparent,#c4c9f6 34%,#646ee6 71%,var(--blue))}
+.book{--next:var(--sage);--accent:var(--gold);background:radial-gradient(ellipse 52% 57% at 22% 44%,#ecd7ae91,transparent),linear-gradient(165deg,var(--paper) 0%,#faf8f1 80%)}
 .book-layout{display:grid;grid-template-columns:41% 55%;gap:4%;align-items:center;padding:var(--space) 0}
 .book-text h2{font-size:clamp(2.85rem,5.05vw,4.62rem);line-height:1.1;margin:1.8rem 0;letter-spacing:-.064em}
 .book-text h2 em{display:block;font-size:.98em;letter-spacing:-.055em;line-height:1.15}
@@ -292,7 +290,6 @@ h1 em{display:block;font-size:.985em;color:var(--blue);line-height:.9;letter-spa
 .quote-index button:after{content:"";width:25px;height:3px;background:#d0b998;border-radius:4px}
 .quote-index button[aria-pressed=true]:after,.quote-index button:hover:after{background:var(--gold)}
 /* Quiet and contact */
-.about{--accent:#fff;background:radial-gradient(ellipse at 86% 52%,#554bfa77,transparent 57%),linear-gradient(var(--blue),#2238cf);color:white}
 .pause-layout{display:grid;grid-template-columns:49% 46%;gap:5%;align-items:center;padding:var(--space) 0}
 .pause-copy h2{font-size:clamp(3.4rem,6.8vw,6.6rem);line-height:1.02;margin:1.7rem 0 2.4rem}
 .pause-copy h2 em{display:block;font-size:1.09em}
@@ -762,8 +759,7 @@ footer>div:first-child{font-size:1.35rem;letter-spacing:-.035em}
 
 /* Quiet time */
 #header[data-theme=about]{--navbg:225 234 220;--tone:#193d32;--hi:#47674b}
-.book{--next:#edf0e3}
-.about{--accent:#45664c;color:#193d32;background:radial-gradient(ellipse 44% 45% at 78% 38%,#f9dfad96,transparent),linear-gradient(#edf0e3,#dbe6d5 64%,#c9daca)}
+.about{--accent:#45664c;color:#193d32;background:radial-gradient(ellipse 44% 45% at 78% 38%,#f9dfad96,transparent),linear-gradient(var(--sage),#dbe6d5 64%,#c9daca)}
 .pause-layout{grid-template-columns:41% 54%;grid-template-rows:auto auto;gap:0 5%;align-items:end}
 .pause-copy{grid-area:1/1;position:relative;z-index:2}
 .pause-copy h2{font-size:clamp(3.1rem,5.7vw,5.5rem);margin:1.45rem 0 1.8rem}
