@@ -62,15 +62,11 @@ many('a[href^="#"]').forEach(a=>a.addEventListener('click',event=>{
 }));
 one('#get-in-touch').onclick=()=>{
  expandMenu(false);
- showDetails('Contact',`<h2 id="detail-title">Let’s talk.</h2>
- <a class="email" href="mailto:shivamdhiyani15@gmail.com">shivamdhiyani15@gmail.com</a>
- <div class="actions"><a class="btn primary" href="mailto:shivamdhiyani15@gmail.com">Email me</a>
- <button class="pill" id="copy-address" aria-live="polite">Copy email</button>
- <a class="pill" href="https://www.linkedin.com/in/shivam-dhyani/">LinkedIn</a></div>`,'contact');
- const copy=one('#copy-address'),email=one('.email',body);
+ showDetails('Contact',one('#contact-template').innerHTML,'contact');
+ const copy=one('#copy-address'),email=one('.email',body),label=one('span',copy);
  copy.onclick=async()=>{
-  try{await navigator.clipboard.writeText(email.textContent);copy.textContent='Email copied'}
-  catch{window.getSelection().selectAllChildren(email);copy.textContent='Email selected'}
+  try{await navigator.clipboard.writeText(email.textContent);label.textContent='Copied!'}
+  catch{window.getSelection().selectAllChildren(email);label.textContent='Selected'}
  };
 };
 const quotes=[
