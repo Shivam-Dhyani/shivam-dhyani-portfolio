@@ -17,25 +17,34 @@ const companies = [
  {name:'Sadhrasya Softech',period:'Mar 2024 – Mar 2026',city:'Vadodara',role:'Software Engineer',
   focus:'I led a migration from Angular to Next.js and set up shared React components across web and mobile apps. I used Redux Thunk to standardise loading and error handling for REST APIs.',
   projects:[
-   {key:'local',title:'Mobile Health Unit',category:'Offline healthcare',internal:true,tech:['React Native','SQLite','UDP','TCP','Wi-Fi'],
-    hook:'How does a clinic share records without internet access?',
-    what:'A nurse, a counsellor and a doctor use separate phones during a mobile clinic visit. I built the React Native workflow that lets them pass patient records between devices over local Wi-Fi, then sync the day’s work when internet access returns.',
+   {key:'razor',title:'Razor Delivery',category:'Pharmacy logistics',url:'https://razordelivery.com/',linkLabel:'Visit website',tech:['Angular','Next.js','HERE Maps','Angular Material'],
+    hook:'What if a delivery radius crosses the East River?',
+    what:'I led the frontend migration from Angular to Next.js for a medicine delivery platform. My work covered warehouse-to-store deliveries in New York City and a HERE Maps tool that lets each store define its delivery area.',
     parts:[
-     ['Finding peers by role','I wrote a discovery routine that sends short UDP messages across the local network. Each reply identifies the device and its role, so the sending app can target the right clinician.'],
-     ['Transferring larger records','I used TCP sockets for larger payloads. The sender splits a record into chunks and tracks progress. The receiving app reassembles those chunks before saving the record.'],
-     ['Handling repeat deliveries','I used SQLite for local storage and checked for repeat records on receipt. If the nurse sends the same record twice, the doctor still sees one copy.'],
-     ['Syncing a shift','At the start of the day, the app downloads records from the server in batches. Staff work against the local database during visits. I also implemented the return path to upload the day’s changes in chunks.']
+     ['Migrating the web interface','My main responsibility was moving the application from Angular to Next.js. On the Angular side, I used Angular Material for form controls and list views. I also worked on charts.'],
+     ['Setting a delivery radius','I used the store location as the centre of a circle on HERE Maps. The user sets one distance to define coverage in every direction.'],
+     ['Drawing a boundary along the waterfront','A circle can include water and addresses on another island. I added a polygon option so users could draw the boundary point by point along the shoreline and include only the streets the store serves.']
     ],
-    demo:'Send a record twice, then sync it when the connection returns.'},
-   {key:'nok',title:'NOK NOK',category:'Home services',url:'https://play.google.com/store/apps/details?id=com.noknok.customer',linkLabel:'Google Play',tech:['React','TypeScript','Capacitor','Redux Thunk','Google Maps','Razorpay'],
+    demo:'Switch to Polygon to see how a store can exclude the far bank.'},
+   {key:'nok',title:'NOK NOK',category:'Home services',url:'https://play.google.com/store/apps/details?id=com.noknok.customer',linkLabel:'Google Play',tech:['React','TypeScript','Capacitor','PWA','Redux Thunk','Google Maps','Razorpay'],
     hook:'What happens if no provider accepts a job?',
-    what:'Homeowners book construction and repair services with nearby professionals. I built the customer and provider apps in React and Capacitor, plus an admin portal where the team can step in if a booking times out.',
+    what:'Homeowners book construction and repair services with nearby professionals. I built the customer and provider interfaces in React, added PWA support and packaged the web app for mobile with Capacitor. I also built the admin portal for unclaimed bookings.',
     parts:[
      ['Mobile access and provider search','I connected camera and geolocation access through Capacitor. Customers choose a service and location, and the app finds providers within a search radius that admins can configure.'],
      ['Time limits and escalation','I built the offer and acceptance screens around an admin-defined time limit. When an offer expires, the portal raises a live alert and gives the admin a manual assignment option.'],
      ['Booking and payment states','I connected service selection, provider notifications and completion updates. I integrated Razorpay into the checkout flow so customers can see the payment status for their booking.']
     ],
     demo:'Accept the offer or let it expire to see the admin fallback.'},
+   {key:'local',title:'Mobile Health Unit',category:'Offline healthcare',internal:true,tech:['React Native','SQLite','UDP','TCP','Wi-Fi'],
+    hook:'How does a clinic share records without internet access?',
+    what:'A nurse, a counsellor and a doctor use separate phones during a mobile clinic visit. I built the React Native workflow that lets them pass patient records between devices over local Wi-Fi, then sync the day’s work when internet access returns.',
+    parts:[
+     ['Discovering active devices by role','I wrote the algorithm that discovers active devices on the same Wi-Fi network by exchanging short UDP messages. Each reply identifies the device and its role, so the sending app can target the right clinician.'],
+     ['Transferring larger records','I used TCP sockets for larger payloads. The sender splits a record into chunks and tracks progress. The receiving app reassembles those chunks before saving the record.'],
+     ['Handling repeat deliveries','I used SQLite for local storage and checked for repeat records on receipt. If the nurse sends the same record twice, the doctor still sees one copy.'],
+     ['Syncing a shift','At the start of the day, the app downloads records from the server in batches. Staff work against the local database during visits. I also implemented the return path to upload the day’s changes in chunks.']
+    ],
+    demo:'Send a record twice, then sync it when the connection returns.'},
    {key:'school',title:'Vivek Vidya',category:'School operations',internal:true,tech:['React','JavaScript','SQLite','PWA','QR scanning','REST APIs'],
     hook:'Can a teacher issue a library book during an outage?',
     what:'Teachers use this installable React PWA to take attendance, record assessments and manage library loans. I built it so the same classroom tasks work with or without an internet connection.',
@@ -130,6 +139,19 @@ function startKenic(){
 function demo(key){
  switch(key){
  case 'repair':return '';
+ case 'razor':return tabButtons(['Radius','Polygon'],'zone-tabs')+
+  `<svg class="zone-map" viewBox="0 0 320 176" role="img" aria-label="Sample delivery area beside a river">
+   <rect width="320" height="176" fill="#f3f1e8"/>
+   <path d="M0 30H320M0 65H320M0 100H320M0 135H320M30 0V176M76 0V176M122 0V176M168 0V176M220 0V176M271 0V176" stroke="white" stroke-width="5"/>
+   <path d="M157 0L172 50L156 111L180 176H218L201 111L212 50L194 0Z" fill="#a3d5ee"/>
+   <g fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2.5">
+    <circle data-radius cx="136" cy="88" r="83"/>
+    <polygon data-polygon points="55,65 82,15 153,15 164,50 149,111 166,156 80,156 55,112" display="none"/>
+   </g>
+   <circle cx="136" cy="88" r="6" fill="currentColor" stroke="white" stroke-width="2"/>
+   <circle cx="207" cy="89" r="5" fill="#26354b"/>
+   <g font-size="13" font-weight="700" fill="#26354b"><text x="89" y="93">Store</text><text x="219" y="94">Far bank</text></g>
+  </svg><small role="status" id="zone-status">The radius includes the address across the river.</small>`;
  case 'local':return '<small>Local Wi-Fi · No internet</small><div class="local-map"><div>Nurse</div><span></span><div>Counsellor</div><span></span><div>Doctor</div></div><p class="netinfo" role="status">Three devices found. Ready to share record 07.</p><div class="demo-options"><button class="demo-action" id="share-record">Send to doctor</button><button class="demo-action outline" id="sync-record" disabled>Go online &amp; sync</button></div>';
  case 'nok':return '<small>Home construction request</small><h4>Bathroom tiling</h4><div id="offer" role="status">Waiting for a provider to accept</div><div id="offer-buttons"><button class="demo-action">Accept offer</button><button class="demo-action outline">Let it expire</button></div>';
  case 'school':return tabButtons(['Offline','Online'],'school-tabs')+'<div class="library-row"><div class="tinybook">The<br>Secret<br>Garden</div><div><small>Library · Book 036</small><h4>The Secret Garden</h4></div></div><div id="book-state" role="status">Available · Local SQLite</div><button class="demo-action" id="issue">Issue book</button>';
@@ -139,6 +161,15 @@ function demo(key){
 }
 function setupDemo(key){
  let simTimer;if(key==='repair')startKenic();
+ if(key==='razor'){
+  const options=many('.zone-tabs button');
+  options.forEach((button,index)=>button.onclick=()=>{
+   options.forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)));
+   one('[data-radius]').setAttribute('display',index?'none':'inline');
+   one('[data-polygon]').setAttribute('display',index?'inline':'none');
+   one('#zone-status').textContent=index?'The polygon follows the shoreline and excludes the far bank.':'The radius includes the address across the river.';
+  });
+ }
  if(key==='local'){
   const send=one('#share-record'),sync=one('#sync-record'),status=one('.netinfo'),route=one('.local-map'),network=one('[data-demo=local] small');
   let saved=false,online=false;
@@ -229,7 +260,7 @@ detail.addEventListener('click',event=>{
  if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)detail.close();
 });
 // Only for the local, authored descriptions. External testimonials use textContent.
-const techNames=/\b(React Native|React Context|React|JavaScript|TypeScript|Redux (?:Toolkit|Thunk|Saga)|Google (?:Maps|Places)|WebSockets?|Stripe|SQLite|UDP|TCP|Wi-Fi|Capacitor|Razorpay|Angular|Next\.js|REST APIs?|APIs?|PWA|TradingView|Pusher|Formik|Yup|Material UI|MUI Data Grid|Context API|QR scanning)\b/g;
+const techNames=/\b(React Native|React Context|React|JavaScript|TypeScript|Redux (?:Toolkit|Thunk|Saga)|Google (?:Maps|Places)|WebSockets?|Stripe|SQLite|UDP|TCP|Wi-Fi|Capacitor|Razorpay|HERE Maps|Angular Material|Angular|Next\.js|REST APIs?|APIs?|PWA|TradingView|Pusher|Formik|Yup|Material UI|MUI Data Grid|Context API|QR scanning)\b/g;
 const markTech=copy=>copy.replace(techNames,'<strong class="tech-mention">$1</strong>');
 const technologies=p=>'<ul class="skills">'+p.tech.map(t=>'<li>'+t+'</li>').join('')+'</ul>';
 function caseStudy(current){

@@ -860,3 +860,9 @@ footer>div.footer-links{gap:.6rem;flex-wrap:wrap}
   radial-gradient(ellipse 51% 45% at 85% 53%,var(--cloud-shadow),transparent 100%),
   linear-gradient(to bottom,transparent 0%,var(--cloud-mid) 56%,var(--next) 100%);
 }
+
+.zone-map{display:block;width:100%;height:auto;margin:1rem 0;border-radius:12px;color:var(--accent)}
+@media(max-width:760px){
+ .subprojects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .subprojects button{min-height:44px;padding:.5rem .2rem;white-space:normal}
+}
